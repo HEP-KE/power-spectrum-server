@@ -1,7 +1,7 @@
-# spectra-mcp-server
+# power-spectrum-server
 
-[![CI](https://github.com/HEP-KE/spectra-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/HEP-KE/spectra-mcp-server/actions/workflows/ci.yml)
-`analysis` `cosmology` `HPC`  ·  part of the [HEP-KE MCP server library](https://hep-ke.github.io/hep-mcp-servers/)
+[![CI](https://github.com/HEP-KE/power-spectrum-server/actions/workflows/ci.yml/badge.svg)](https://github.com/HEP-KE/power-spectrum-server/actions/workflows/ci.yml)
+`analysis` `cosmology` `HPC`  ·  part of the [HEP-KE MCP server library](https://hep-ke.github.io/hep-servers/)
 
 An MCP server that gives an agent the linear matter power spectrum: it runs the
 CLASS Boltzmann code for flat LCDM (Planck 2018), LCDM + massive neutrinos and
@@ -112,7 +112,7 @@ Two conventions worth copying into any science MCP server:
 ## Install and run
 
 ```bash
-git clone https://github.com/HEP-KE/spectra-mcp-server.git && cd spectra-mcp-server
+git clone https://github.com/HEP-KE/power-spectrum-server.git && cd power-spectrum-server
 uv sync                                  # creates this server's own .venv from uv.lock
 ./run_server.sh                          # stdio (what agent clients launch)
 ./run_server.sh --transport streamable-http --port 8001   # URL endpoint at http://127.0.0.1:8001/mcp
@@ -146,13 +146,13 @@ outputs let you read it without running anything.
 Claude Code (from the repo directory, `.mcp.json` is picked up automatically):
 
 ```bash
-claude mcp add spectra -- /path/to/spectra-mcp-server/run_server.sh
+claude mcp add spectra -- /path/to/power-spectrum-server/run_server.sh
 ```
 
 Claude Desktop, Codex, ChatGPT, Antigravity and hep-genesis-agent: see
-[the library site](https://hep-ke.github.io/hep-mcp-servers/#connect).
+[the library site](https://hep-ke.github.io/hep-servers/#connect).
 Configs for Claude Code, the Claude desktop app, Codex and Cursor, running it
-**alongside** `gaia-mcp-server` (ports 8001/8002), and hosting through a tunnel
+**alongside** `gaia-data-server` (ports 8001/8002), and hosting through a tunnel
 are in [`docs/mcp-clients.md`](docs/mcp-clients.md).
 
 ### Try the hosted instance - no install needed

@@ -3,7 +3,7 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "spectra-mcp-server"
+name = "power-spectrum-server"
 version = "0.1.0"
 description = "MCP server for linear matter power spectra: CLASS P(k) for LCDM, massive-neutrino and wCDM cosmologies compared with the eBOSS DR14 Lyman-alpha forest data."
 readme = "README.md"

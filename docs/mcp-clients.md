@@ -41,7 +41,7 @@ Settings → Developer → Edit Config (`claude_desktop_config.json`):
     "spectra": {
       "command": "/ABS/PATH/TO/envs/spectra-tutorial/bin/python",
       "args": ["-m", "mcp_server", "--transport", "stdio"],
-      "env": { "PYTHONPATH": "/ABS/PATH/TO/spectra-mcp-server" }
+      "env": { "PYTHONPATH": "/ABS/PATH/TO/power-spectrum-server" }
     }
   }
 }
@@ -55,7 +55,7 @@ Settings → Developer → Edit Config (`claude_desktop_config.json`):
 [mcp_servers.spectra]
 command = "/ABS/PATH/TO/envs/spectra-tutorial/bin/python"
 args = ["-m", "mcp_server", "--transport", "stdio"]
-env = { PYTHONPATH = "/ABS/PATH/TO/spectra-mcp-server" }
+env = { PYTHONPATH = "/ABS/PATH/TO/power-spectrum-server" }
 ```
 
 ## Cursor (untested)
@@ -65,7 +65,7 @@ JSON shape as the Claude desktop config above.
 
 ## Running both tutorial servers at once
 
-[`gaia-mcp-server`](https://github.com/HEP-KE/gaia-mcp-server) coexists with
+[`gaia-data-server`](https://github.com/HEP-KE/gaia-data-server) coexists with
 this one; give each its own port:
 
 ```bash
@@ -77,7 +77,7 @@ python -m mcp_server --transport streamable-http --port 8002
 `[tool.mcp-server].port`; passing `--port` explicitly keeps scripts working
 regardless.)
 
-(first command from `spectra-mcp-server/`, second from `gaia-mcp-server/`).
+(first command from `power-spectrum-server/`, second from `gaia-data-server/`).
 Two caveats: use **distinct ports** — the automatic port-clearing on
 startup kills any leftover `mcp_server` process holding the requested
 port — and don't `pip install -e` both repos into one environment (they
@@ -91,10 +91,10 @@ For stdio clients, just add both entries, each with its own `PYTHONPATH`:
   "mcpServers": {
     "spectra": { "command": "/ABS/.../bin/python",
                  "args": ["-m", "mcp_server", "--transport", "stdio"],
-                 "env": { "PYTHONPATH": "/ABS/PATH/TO/spectra-mcp-server" } },
+                 "env": { "PYTHONPATH": "/ABS/PATH/TO/power-spectrum-server" } },
     "gaia":    { "command": "/ABS/.../bin/python",
                  "args": ["-m", "mcp_server", "--transport", "stdio"],
-                 "env": { "PYTHONPATH": "/ABS/PATH/TO/gaia-mcp-server" } }
+                 "env": { "PYTHONPATH": "/ABS/PATH/TO/gaia-data-server" } }
   }
 }
 ```
