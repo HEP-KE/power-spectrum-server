@@ -5,7 +5,6 @@ passed to CLASS as physical densities (omega = Omega * h^2).
 """
 
 import numpy as np
-from classy import Class
 
 
 def base_params() -> dict:
@@ -88,13 +87,8 @@ def run_class(params: dict, k: np.ndarray, z: float = 0.0) -> np.ndarray:
     Returns:
         P(k) in (Mpc/h)^3, same length as k.
     """
-    h = params["h"]
-    cosmo = Class()
-    cosmo.set(params)
-    cosmo.compute()
-    try:
-        # classy wants k in 1/Mpc and returns P(k) in Mpc^3; convert to h units.
-        return np.array([cosmo.pk(ki * h, z) * h**3 for ki in k])
-    finally:
-        cosmo.struct_cleanup()
-        cosmo.empty()
+    # The CLASS call itself lives in the dispatchable kernel (tools/kernels.py),
+    # so local and HPC runs execute identical code.
+    from .kernels import linear_pk
+
+    return np.asarray(linear_pk(params, np.asarray(k, dtype=float).tolist(), z)["pk_Mpc_over_h_cubed"])

@@ -2,6 +2,7 @@
 
 import numpy as np
 import pytest
+from pydantic import ValidationError
 
 from tools import (
     compute_power_spectrum,
@@ -45,7 +46,7 @@ def test_compute_power_spectrum_writes_csv(tmp_path):
 
 
 def test_compute_rejects_unknown_model(tmp_path):
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         compute_power_spectrum(model="sCDM", output_dir=str(tmp_path))
 
 
@@ -56,7 +57,7 @@ def _write_fixture_csv(path, label, scale):
     with open(path, "w", encoding="utf-8") as f:
         f.write(f"# label: {label}\n")
         f.write("k_h_per_Mpc,Pk_Mpc_over_h_cubed\n")
-        for ki, pki in zip(k, pk):
+        for ki, pki in zip(k, pk, strict=True):
             f.write(f"{ki},{pki}\n")
 
 

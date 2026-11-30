@@ -1,7 +1,14 @@
-"""Science tool package. Only names in __all__ become MCP tools.
+"""Science tool package.
 
-The power-spectrum example lives in spectra_tools.py; add your own modules
-here and extend __all__ to expose new tools — nothing else changes.
+MCP tools are the names in each tool module's ``__all__``; the modules served
+are listed in pyproject.toml [tool.mcp-server].tool_modules:
+
+- tools.meta           generic skill discovery (list_spectra_skills, load_spectra_skill)
+- tools.spectra_tools  the power-spectrum tools (CLASS vs eBOSS DR14 Ly-a)
+
+cosmology.py holds the CLASS parameter sets, kernels.py the dispatchable CLASS
+kernel (HPC). The re-exports below keep ``from tools import ...`` working for
+the notebook and plain-Python use.
 """
 
 from .spectra_tools import (
@@ -13,6 +20,7 @@ from .spectra_tools import (
 )
 
 __all__ = [
+    "ArtifactResult",
     "get_eboss_data",
     "list_cosmology_models",
     "compute_power_spectrum",
