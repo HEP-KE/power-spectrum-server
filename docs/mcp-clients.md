@@ -8,12 +8,13 @@ the point of the protocol.
 
 ## The two facts every config needs
 
-1. **stdio launch command**: `python -m mcp_server --transport stdio`, run so
-   that this repo is importable — either the working directory is the repo
+1. **stdio launch command**: `./run_server.sh --transport stdio` (uses this
+   repo's own `.venv` from `uv sync`), or `python -m mcp_server --transport stdio`
+   run so that this repo is importable — either the working directory is the repo
    root, or `PYTHONPATH` points at it.
 2. **HTTP endpoint**: run `python -m mcp_server --transport streamable-http
-   --port 8000` in a terminal; clients connect to
-   `http://127.0.0.1:8000/mcp`.
+   --port 8001` in a terminal; clients connect to
+   `http://127.0.0.1:8001/mcp`.
 
 `python` must be the tutorial environment's Python. GUI apps do not inherit
 your shell, so configs below use the absolute interpreter path — find yours
@@ -27,7 +28,7 @@ A project config (`.mcp.json`) is checked into this repo. Activate the env,
 
 ```bash
 claude mcp add spectra -- python -m mcp_server --transport stdio   # from this repo root
-claude mcp add --transport http spectra http://127.0.0.1:8000/mcp  # server already running
+claude mcp add --transport http spectra http://127.0.0.1:8001/mcp  # server already running
 ```
 
 ## Claude desktop app
@@ -68,9 +69,13 @@ JSON shape as the Claude desktop config above.
 this one; give each its own port:
 
 ```bash
-python -m mcp_server --transport streamable-http --port 8000
 python -m mcp_server --transport streamable-http --port 8001
+python -m mcp_server --transport streamable-http --port 8002
 ```
+
+(8001 / 8002 are also the servers' built-in defaults from
+`[tool.mcp-server].port`; passing `--port` explicitly keeps scripts working
+regardless.)
 
 (first command from `spectra-mcp-server/`, second from `gaia-mcp-server/`).
 Two caveats: use **distinct ports** — the automatic port-clearing on
@@ -111,8 +116,8 @@ public tunnel to your laptop running unattended.
 
 ```bash
 brew install cloudflared
-MCP_PUBLIC=1 python -m mcp_server --transport streamable-http --port 8000
-cloudflared tunnel --url http://127.0.0.1:8000
+MCP_PUBLIC=1 python -m mcp_server --transport streamable-http --port 8001
+cloudflared tunnel --url http://127.0.0.1:8001
 ```
 
 `cloudflared` prints a random `https://<name>.trycloudflare.com` URL; remote

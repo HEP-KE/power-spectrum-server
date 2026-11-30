@@ -87,17 +87,8 @@ def run_class(params: dict, k: np.ndarray, z: float = 0.0) -> np.ndarray:
     Returns:
         P(k) in (Mpc/h)^3, same length as k.
     """
-    # Imported here, not at module scope: a host that dispatches this kernel
-    # to an HPC site never needs CLASS installed locally.
-    from classy import Class
+    # The CLASS call itself lives in the dispatchable kernel (tools/kernels.py),
+    # so local and HPC runs execute identical code.
+    from .kernels import linear_pk
 
-    h = params["h"]
-    cosmo = Class()
-    cosmo.set(params)
-    cosmo.compute()
-    try:
-        # classy wants k in 1/Mpc and returns P(k) in Mpc^3; convert to h units.
-        return np.array([cosmo.pk(ki * h, z) * h**3 for ki in k])
-    finally:
-        cosmo.struct_cleanup()
-        cosmo.empty()
+    return np.asarray(linear_pk(params, np.asarray(k, dtype=float).tolist(), z)["pk_Mpc_over_h_cubed"])
