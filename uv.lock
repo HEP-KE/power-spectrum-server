@@ -159,9 +159,15 @@ wheels = [
 
 [[package]]
 name = "classy"
-version = "3.4.3.0"
+version = "3.4.5.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/48/b4/fcac862b082c88a4ea8c4cda52965bcc760475ea08a737021bd267bbfa9a/classy-3.4.3.0.tar.gz", hash = "sha256:c8d622ae231cec3f8213bd453465cde5f8fa210eb5474c530ea84f89a7bc0eff", size = 6043516, upload-time = "2026-11-17T08:14:19.905Z" }
+dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a8/f0/b4954fb77644497b07e7d01799d2f296060a2e4d0bd0bda5d4d0eb40450d/classy-3.4.5.0.tar.gz", hash = "sha256:f971a2c85f769acd18f637ac12636fe18244563fa8a9d769838981ddd08babda", size = 6108204, upload-time = "2026-12-05T10:54:04.735Z" }
 
 [[package]]
 name = "click"
@@ -1144,7 +1150,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "anyio", marker = "extra == 'dev'" },
-    { name = "classy" },
+    { name = "classy", specifier = ">=3.4.5" },
     { name = "matplotlib", specifier = ">=3.8" },
     { name = "mcp", extras = ["cli"], specifier = ">=1.27,<2" },
     { name = "numpy" },

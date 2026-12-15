@@ -120,7 +120,8 @@ uv sync                                  # creates this server's own .venv from 
 
 `classy` is installed from PyPI; where no wheel matches your platform it
 compiles from source (needs a C compiler; see `prep.md` in the client repo if
-it fails). Without uv (e.g. the tutorial's conda env):
+it fails). On macOS a conda compiler on `PATH` can break that build: run
+`CC=/usr/bin/clang CXX=/usr/bin/clang++ uv sync`. Without uv (e.g. the tutorial's conda env):
 
 ```bash
 conda create -n spectra-tutorial python=3.12 -y
